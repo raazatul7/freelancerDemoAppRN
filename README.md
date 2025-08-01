@@ -1,97 +1,140 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Freelancer Booking App
 
-# Getting Started
+A minimal React Native app for booking freelancer sessions with optimistic updates and error handling.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### 🎯 Core Functionality
+- **Freelancer List**: Browse available freelancers with their skills and hourly rates
+- **Booking Form**: Create bookings with customer information and date/time selection
+- **Booking History**: View and manage all your bookings
+- **Optimistic Updates**: Immediate UI updates with rollback on failure
+- **Form Validation**: Comprehensive validation using react-hook-form
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🛠 Technical Features
+- **Global State Management**: React Context with useReducer
+- **Navigation**: React Navigation with stack navigator
+- **Form Handling**: react-hook-form with validation
+- **Date/Time Picker**: react-native-modal-datetime-picker
+- **Error Handling**: Simulated API failures with rollback
+- **TypeScript**: Full type safety throughout the app
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Project Structure
 
-```sh
-# Using npm
+```
+src/
+├── context/
+│   └── BookingContext.tsx    # Global state management
+├── data/
+│   └── freelancers.ts        # Static freelancer data
+├── navigation/
+│   └── AppNavigator.tsx      # Navigation setup
+├── screens/
+│   ├── FreelancerListScreen.tsx
+│   ├── BookingFormScreen.tsx
+│   └── BookingHistoryScreen.tsx
+└── types/
+    └── index.ts              # TypeScript type definitions
+```
+
+## Key Implementation Details
+
+### Global State Management
+- Uses React Context with useReducer for predictable state updates
+- Implements optimistic updates pattern
+- Simulates API failures (20-30% chance) with automatic rollback
+
+### Form Validation
+- **Name**: Required, minimum 2 characters
+- **Email**: Required, valid email format
+- **Date/Time**: Required, must be in the future
+
+### Error Handling
+- Optimistic updates show immediately in UI
+- Failed bookings are automatically removed from state
+- User-friendly error messages displayed
+
+## Getting Started
+
+### Prerequisites
+- Node.js (>=18)
+- React Native CLI
+- iOS Simulator or Android Emulator
+
+### Installation
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Start the Metro bundler:
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+3. Run on iOS:
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+4. Run on Android:
+```bash
+npm run android
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Usage
 
-## Step 3: Modify your app
+1. **Browse Freelancers**: View the list of available freelancers with their skills and rates
+2. **Book a Session**: Tap on a freelancer to open the booking form
+3. **Fill Form**: Enter your name, email, and select a date/time
+4. **Submit**: The booking will be added immediately (optimistic update)
+5. **View History**: Access booking history from the main screen
+6. **Manage Bookings**: Delete bookings from the history screen
 
-Now that you have successfully run the app, let's make changes!
+## Technical Highlights
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+### Optimistic Updates
+- Bookings appear immediately in the UI
+- Simulated API call runs in background
+- Automatic rollback on failure (20-30% chance)
+- Loading states and error messages
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Form Validation
+- Real-time validation feedback
+- Email format validation
+- Required field validation
+- Date/time validation (future dates only)
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### State Management
+- Centralized booking state
+- Type-safe actions and state
+- Predictable state updates
+- Error state handling
 
-## Congratulations! :tada:
+## Dependencies
 
-You've successfully run and modified your React Native App. :partying_face:
+- `@react-navigation/native` - Navigation
+- `@react-navigation/stack` - Stack navigation
+- `react-hook-form` - Form handling and validation
+- `react-native-modal-datetime-picker` - Date/time selection
+- `react-native-screens` - Native navigation performance
+- `react-native-safe-area-context` - Safe area handling
+- `react-native-gesture-handler` - Gesture handling
 
-### Now what?
+## Testing the App
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+1. **Freelancer List**: Navigate through the list and tap on different freelancers
+2. **Booking Form**: Try submitting with invalid data to test validation
+3. **Optimistic Updates**: Submit bookings and observe immediate UI updates
+4. **Error Handling**: Some bookings will fail (20-30% chance) - observe rollback
+5. **Booking History**: View and delete bookings from the history screen
 
-# Troubleshooting
+## Future Enhancements
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- Persistent storage (AsyncStorage or SQLite)
+- Real API integration
+- Push notifications
+- Payment integration
+- User authentication
+- Rating and review system

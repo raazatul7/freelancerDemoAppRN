@@ -1,0 +1,48 @@
+{
+  "freelancers": [
+    {
+      "id": "f1",
+      "name": "Alice Smith",
+      "hourlyRate": 60,
+      "skill": "Mobile Developer"
+    },
+    {
+      "id": "f2",
+      "name": "Bob Johnson",
+      "hourlyRate": 45,
+      "skill": "UI/UX Designer"
+    },
+    {
+      "id": "f3",
+      "name": "Carol Martinez",
+      "hourlyRate": 55,
+      "skill": "Backend Engineer"
+    },
+    {
+      "id": "f4",
+      "name": "Dave Wilson",
+      "hourlyRate": 50,
+      "skill": "Fullstack Developer"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b1",
+      "name": "Jane Doe",
+      "email": "jane@example.com",
+      "freelancerId": "f2",
+      "freelancerName": "Bob Johnson",
+      "dateTime": "2025-07-29T14:30:00Z",
+      "status": "confirmed"
+    },
+    {
+      "id": "b2",
+      "name": "Mark Lee",
+      "email": "mark@example.com",
+      "freelancerId": "f3",
+      "freelancerName": "Carol Martinez",
+      "dateTime": "2025-07-30T10:00:00Z",
+      "status": "failed"
+    }
+  ]
+}
